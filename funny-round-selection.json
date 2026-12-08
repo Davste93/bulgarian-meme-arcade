@@ -1,16 +1,22 @@
 {
-  "version": 1,
-  "endpoint": "reference_amusement",
+  "version": 2,
+  "endpoints": [
+    "reference_amusement",
+    "playful_callback"
+  ],
   "decision": "insufficient_evidence",
+  "decision_reason": "No single frame has two distinct playable cards passing all evidence gates.",
   "selected_sample": null,
   "playable_card_ids": [],
+  "selected_endpoints_by_card": {},
   "screened_lexical_families": 21,
   "screened_quiz_cards": 131,
-  "families_with_observable_pairs": 10,
-  "playable_families_with_observable_pairs": 7,
+  "families_with_observable_pairs": 33,
+  "playable_families_with_observable_pairs": 30,
   "minimum_qualifying_families": 2,
   "thread_sign_test_alpha": 0.05,
-  "selection_rule": "Require a positive lower bound on the 95% thread-bootstrap lift interval and positive lift after removing each tied largest thread in turn. Require an exact one-sided sign test of the thread-level paired differences, excluding ties and using Holm adjustment across observed playable families within the same sample. Use a single community and sampling frame. Family-level estimates require parents with a single identifiable reference family. Prefer the eligible sample with the most distinct playable families, with sample ID breaking ties. Card IDs are sorted alphabetically.",
+  "holm_all_frames_card_endpoint_tests": 114,
+  "selection_rule": "For either endpoint require a positive 95% thread-bootstrap lift lower bound, positive lift after omitting each tied largest thread in turn, and an exact one-sided thread sign test passing Holm correction over playable card-endpoint tests within the frame and over all such tests across the considered frames. A multi-reference round requires two qualifying playable cards in one frame. Select the eligible frame with the most distinct qualifying cards, breaking ties by frame ID. Card IDs are alphabetical.",
   "samples": [
     {
       "id": "reddit-event",
@@ -20,37 +26,91 @@
       "reply_window": "48 hours after each parent comment",
       "screened_families": 15,
       "observable_pairs": 35,
-      "holm_playable_candidates": 0,
+      "observable_threads": 25,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 5,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 1,
+          "playful_callback": 4,
+          "both_endpoints": 0
+        }
+      },
       "families": {
         "Бабини зъби": {
-          "pairs": 35,
-          "threads": 25,
-          "reference": 0,
-          "control": 1,
-          "difference_percentage_points": -2.86,
-          "bootstrap95_pp": [
-            -9.68,
-            0.0
-          ],
-          "leave_one_thread_out_range_pp": [
-            -3.12,
-            0.0
-          ],
-          "omit_largest_thread_pp": [
-            -3.12
-          ],
           "playable_card_id": null,
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 1,
-            "tied_threads": 24,
-            "p_one_sided": 1.0,
-            "p_holm_playable": null
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 35,
+              "threads": 25,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -2.86,
+              "bootstrap95_pp": [
+                -9.68,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -3.12,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                -3.12
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 24,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 35,
+              "threads": 25,
+              "reference": 5,
+              "control": 4,
+              "difference_percentage_points": 2.86,
+              "bootstrap95_pp": [
+                -12.12,
+                16.22
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                6.06
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 4,
+                "negative_threads": 3,
+                "tied_threads": 18,
+                "p_one_sided": 0.5,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            }
           }
         }
       },
-      "qualifying_card_ids": []
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
     },
     {
       "id": "reddit-general",
@@ -60,74 +120,210 @@
       "reply_window": "48 hours after each parent comment",
       "screened_families": 15,
       "observable_pairs": 4,
-      "holm_playable_candidates": 3,
+      "observable_threads": 4,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 1,
+          "both_endpoints": 0
+        }
+      },
       "families": {
         "Ама друг път": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": "drug-pat",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -100.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 0,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         },
         "Бабини зъби": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": null,
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": null
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            }
           }
         },
         "Всеки сам си преценя": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": "vseki",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         },
         "Да, ама не": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": "da-ama",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         }
       },
-      "qualifying_card_ids": []
+      "holm_card_endpoint_tests": 6,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
     },
     {
       "id": "forum.napravisam.bg",
@@ -137,96 +333,252 @@
       "reply_window": "Next 4 visible posts on the same page, with attributable quotes",
       "screened_families": 6,
       "observable_pairs": 12,
-      "holm_playable_candidates": 2,
+      "observable_threads": 12,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
       "families": {
         "Бързи и яростни": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": null,
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": null
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            }
           }
         },
         "Като Матросов": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": "meme-matrosov",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         },
         "Няма такава държава": {
-          "pairs": 4,
-          "threads": 4,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
-          "bootstrap95_pp": [
-            0.0,
-            0.0
-          ],
-          "leave_one_thread_out_range_pp": [
-            0.0,
-            0.0
-          ],
-          "omit_largest_thread_pp": [
-            0.0
-          ],
           "playable_card_id": "sup-nyama-takava-darzhava",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 4,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         },
         "Чукча писател, не читател": {
-          "pairs": 6,
-          "threads": 6,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
-          "bootstrap95_pp": [
-            0.0,
-            0.0
-          ],
-          "leave_one_thread_out_range_pp": [
-            0.0,
-            0.0
-          ],
-          "omit_largest_thread_pp": [
-            0.0
-          ],
           "playable_card_id": null,
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 6,
-            "p_one_sided": 1.0,
-            "p_holm_playable": null
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 6,
+              "threads": 6,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 6,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 6,
+              "threads": 6,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 6,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            }
           }
         }
       },
-      "qualifying_card_ids": []
+      "holm_card_endpoint_tests": 4,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
     },
     {
       "id": "forum.vwclub.bg",
@@ -236,91 +588,227 @@
       "reply_window": "Next 4 visible posts on the same page, with attributable quotes",
       "screened_families": 6,
       "observable_pairs": 17,
-      "holm_playable_candidates": 1,
+      "observable_threads": 17,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
       "families": {
         "Бързи и яростни": {
-          "pairs": 11,
-          "threads": 11,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
-          "bootstrap95_pp": [
-            0.0,
-            0.0
-          ],
-          "leave_one_thread_out_range_pp": [
-            0.0,
-            0.0
-          ],
-          "omit_largest_thread_pp": [
-            0.0
-          ],
           "playable_card_id": null,
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 11,
-            "p_one_sided": 1.0,
-            "p_holm_playable": null
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 11,
+              "threads": 11,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 11,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 11,
+              "threads": 11,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 11,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            }
           }
         },
         "Няма такава държава": {
-          "pairs": 2,
-          "threads": 2,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
-          "bootstrap95_pp": [
-            0.0,
-            0.0
-          ],
-          "leave_one_thread_out_range_pp": [
-            0.0,
-            0.0
-          ],
-          "omit_largest_thread_pp": [
-            0.0
-          ],
           "playable_card_id": "sup-nyama-takava-darzhava",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 2,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         },
         "Чукча писател, не читател": {
-          "pairs": 4,
-          "threads": 4,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
-          "bootstrap95_pp": [
-            0.0,
-            0.0
-          ],
-          "leave_one_thread_out_range_pp": [
-            0.0,
-            0.0
-          ],
-          "omit_largest_thread_pp": [
-            0.0
-          ],
           "playable_card_id": null,
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 4,
-            "p_one_sided": 1.0,
-            "p_holm_playable": null
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": null,
+                "p_holm_all_frames": null
+              },
+              "blocking_reasons": [
+                "no_playable_card",
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive"
+              ]
+            }
           }
         }
       },
-      "qualifying_card_ids": []
+      "holm_card_endpoint_tests": 2,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
     },
     {
       "id": "reddit-expansion-cached_tree",
@@ -330,9 +818,23 @@
       "reply_window": "48 hours after each parent comment",
       "screened_quiz_cards": 131,
       "observable_pairs": 0,
-      "holm_playable_candidates": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
       "families": {},
-      "qualifying_card_ids": []
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
     },
     {
       "id": "reddit-expansion-window",
@@ -342,42 +844,3740 @@
       "reply_window": "48 hours after each parent comment",
       "screened_quiz_cards": 131,
       "observable_pairs": 2,
-      "holm_playable_candidates": 2,
+      "observable_threads": 2,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
       "families": {
         "story-andreshko": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": "story-andreshko",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         },
         "sup-koy-mi-sra": {
-          "pairs": 1,
-          "threads": 1,
-          "reference": 0,
-          "control": 0,
-          "difference_percentage_points": 0.0,
           "playable_card_id": "sup-koy-mi-sra",
-          "positive_lift": false,
-          "thread_sign_test": {
-            "positive_threads": 0,
-            "negative_threads": 0,
-            "tied_threads": 1,
-            "p_one_sided": 1.0,
-            "p_holm_playable": 1.0
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
           }
         }
       },
-      "qualifying_card_ids": []
+      "holm_card_endpoint_tests": 4,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "reddit-wider-date-windows",
+      "platform": "Reddit",
+      "community": "r/bulgaria",
+      "sampling_frame": "First 99 archived comments in 1287 preselected four-hour UTC windows, 2022–2024",
+      "archive_comments_screened": 113008,
+      "windows_completed": 1287,
+      "reply_window": "48 hours after each parent comment",
+      "screened_quiz_cards": 27,
+      "observable_pairs": 157,
+      "observable_threads": 152,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 2,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 1,
+          "playful_callback": 6,
+          "both_endpoints": 1
+        }
+      },
+      "families": {
+        "begam": {
+          "playable_card_id": "begam",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "da-ama": {
+          "playable_card_id": "da-ama",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 9,
+              "threads": 9,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 9,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 9,
+              "threads": 9,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 9,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "drug-pat": {
+          "playable_card_id": "drug-pat",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-a-dano": {
+          "playable_card_id": "phrase-a-dano",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-ako-ne-me-lazhe": {
+          "playable_card_id": "phrase-ako-ne-me-lazhe",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 7,
+              "threads": 7,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 7,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 7,
+              "threads": 7,
+              "reference": 1,
+              "control": 0,
+              "difference_percentage_points": 14.29,
+              "bootstrap95_pp": [
+                0.0,
+                42.86
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                16.67
+              ],
+              "omit_largest_thread_pp": [
+                0.0,
+                16.67
+              ],
+              "thread_sign_test": {
+                "positive_threads": 1,
+                "negative_threads": 0,
+                "tied_threads": 6,
+                "p_one_sided": 0.5,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-da-be-da": {
+          "playable_card_id": "phrase-da-be-da",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 5,
+              "threads": 5,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 5,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 5,
+              "threads": 5,
+              "reference": 1,
+              "control": 0,
+              "difference_percentage_points": 20.0,
+              "bootstrap95_pp": [
+                0.0,
+                60.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                25.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0,
+                25.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 1,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 0.5,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-de-da-znam": {
+          "playable_card_id": "phrase-de-da-znam",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 12,
+              "threads": 12,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 12,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 12,
+              "threads": 12,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -8.33,
+              "bootstrap95_pp": [
+                -25.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -9.09,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                -9.09,
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 11,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-gluposti": {
+          "playable_card_id": "phrase-gluposti",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-hal-haber": {
+          "playable_card_id": "phrase-hal-haber",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 13,
+              "threads": 13,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 13,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 13,
+              "threads": 13,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 13,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-i-kakvo-ot-tova": {
+          "playable_card_id": "phrase-i-kakvo-ot-tova",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 6,
+              "threads": 6,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 6,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 6,
+              "threads": 6,
+              "reference": 0,
+              "control": 2,
+              "difference_percentage_points": -33.33,
+              "bootstrap95_pp": [
+                -66.67,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -40.0,
+                -20.0
+              ],
+              "omit_largest_thread_pp": [
+                -40.0,
+                -20.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 2,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-i-te-taka": {
+          "playable_card_id": "phrase-i-te-taka",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 8,
+              "threads": 8,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 8,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 8,
+              "threads": 8,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 8,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-kakvoto": {
+          "playable_card_id": "phrase-kakvoto",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-kef-ti": {
+          "playable_card_id": "phrase-kef-ti",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-na-koy-mu-puka": {
+          "playable_card_id": "phrase-na-koy-mu-puka",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 8,
+              "threads": 8,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 8,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 8,
+              "threads": 8,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 8,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-nema-kak-da-stane": {
+          "playable_card_id": "phrase-nema-kak-da-stane",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 39,
+              "threads": 39,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 39,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 39,
+              "threads": 39,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 39,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-okoto": {
+          "playable_card_id": "phrase-okoto",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -25.0,
+              "bootstrap95_pp": [
+                -75.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -33.33,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                -33.33,
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-pod-pat": {
+          "playable_card_id": "phrase-pod-pat",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -25.0,
+              "bootstrap95_pp": [
+                -75.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -33.33,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                -33.33,
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -25.0,
+              "bootstrap95_pp": [
+                -75.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -33.33,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                -33.33,
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "phrase-raka-na-sartseto": {
+          "playable_card_id": "phrase-raka-na-sartseto",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "vseki": {
+          "playable_card_id": "vseki",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 24,
+              "threads": 24,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 24,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 24,
+              "threads": 24,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -4.17,
+              "bootstrap95_pp": [
+                -12.5,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -4.35,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                -4.35,
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 23,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 38,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-forum.vwclub.bg",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "forum.vwclub.bg",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 15,
+      "observable_threads": 15,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {
+        "ref-ikonomiya": {
+          "playable_card_id": "ref-ikonomiya",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-kon": {
+          "playable_card_id": "ref-kon",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-zhivotno": {
+          "playable_card_id": "ref-zhivotno",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 6,
+              "threads": 6,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 6,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 6,
+              "threads": 6,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 6,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-edin-marmot": {
+          "playable_card_id": "sup-edin-marmot",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 4,
+              "threads": 4,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 4,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-shmenti-kapeli": {
+          "playable_card_id": "sup-shmenti-kapeli",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 10,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-forum.napravisam.bg",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "forum.napravisam.bg",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 14,
+      "observable_threads": 14,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 1,
+          "both_endpoints": 0
+        }
+      },
+      "families": {
+        "ref-bira": {
+          "playable_card_id": "ref-bira",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-ikonomiya": {
+          "playable_card_id": "ref-ikonomiya",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 5,
+              "threads": 5,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 5,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 5,
+              "threads": 5,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 5,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-zhivotno": {
+          "playable_card_id": "ref-zhivotno",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 7,
+              "threads": 7,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 7,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 7,
+              "threads": 7,
+              "reference": 0,
+              "control": 1,
+              "difference_percentage_points": -14.29,
+              "bootstrap95_pp": [
+                -42.86,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                -16.67,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                -16.67,
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 1,
+                "tied_threads": 6,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-shmenti-kapeli": {
+          "playable_card_id": "sup-shmenti-kapeli",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 8,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-forum.mobilebulgaria.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "forum.mobilebulgaria.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 10,
+      "observable_threads": 10,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {
+        "ref-bira": {
+          "playable_card_id": "ref-bira",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-kon": {
+          "playable_card_id": "ref-kon",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-zhivotno": {
+          "playable_card_id": "ref-zhivotno",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-edin-marmot": {
+          "playable_card_id": "sup-edin-marmot",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-nyama-takava-darzhava": {
+          "playable_card_id": "sup-nyama-takava-darzhava",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-shmenti-kapeli": {
+          "playable_card_id": "sup-shmenti-kapeli",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 12,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-mcu-bg.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "mcu-bg.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-clubcitroen.bg",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "clubcitroen.bg",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-stringmeteo.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "stringmeteo.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-lancia-bg.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "lancia-bg.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-toyotabg.eu",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "toyotabg.eu",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 10,
+      "observable_threads": 10,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {
+        "meme-matrosov": {
+          "playable_card_id": "meme-matrosov",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-kon": {
+          "playable_card_id": "ref-kon",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-edin-marmot": {
+          "playable_card_id": "sup-edin-marmot",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-nyama-takava-darzhava": {
+          "playable_card_id": "sup-nyama-takava-darzhava",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-shmenti-kapeli": {
+          "playable_card_id": "sup-shmenti-kapeli",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 10,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-forum.nissanbg.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "forum.nissanbg.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 7,
+      "observable_threads": 7,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {
+        "ref-kon": {
+          "playable_card_id": "ref-kon",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-zhivotno": {
+          "playable_card_id": "ref-zhivotno",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-nyama-takava-darzhava": {
+          "playable_card_id": "sup-nyama-takava-darzhava",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-shmenti-kapeli": {
+          "playable_card_id": "sup-shmenti-kapeli",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 8,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-forum.bg-turist.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "forum.bg-turist.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 12,
+      "observable_threads": 12,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {
+        "ref-ikonomiya": {
+          "playable_card_id": "ref-ikonomiya",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-kon": {
+          "playable_card_id": "ref-kon",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 3,
+              "threads": 3,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 3,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "ref-zhivotno": {
+          "playable_card_id": "ref-zhivotno",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-edin-marmot": {
+          "playable_card_id": "sup-edin-marmot",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        },
+        "sup-shmenti-kapeli": {
+          "playable_card_id": "sup-shmenti-kapeli",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 2,
+              "threads": 2,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "bootstrap95_pp": [
+                0.0,
+                0.0
+              ],
+              "leave_one_thread_out_range_pp": [
+                0.0,
+                0.0
+              ],
+              "omit_largest_thread_pp": [
+                0.0
+              ],
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 2,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 10,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-carpbg.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "carpbg.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-e-kak.info",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "e-kak.info",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-shadowdance.info",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "shadowdance.info",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "public-phpbb-wider-v1-knivesbg.com",
+      "platform": "Public Bulgarian phpBB forums",
+      "community": "knivesbg.com",
+      "sampling_frame": "One context-validated matched pair per eligible thread from a deterministic random-order scan of archive-derived URLs, disjoint from the initial forum pilot",
+      "reply_window": "Four subsequent visible posts on the same page. Direct replies require a quote permalink or a unique author-and-quote match.",
+      "screened_quiz_cards": 8,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "reddit-humor-2bulgar4you",
+      "community": "r/2bulgar4you",
+      "platform": "Reddit",
+      "sampling_frame": "First 100 archived comments per calendar month, 2022–2025; one pair per distinct thread.",
+      "reply_window": "48 hours, direct replies from identifiable other accounts",
+      "screened_quiz_cards": 131,
+      "observable_pairs": 1,
+      "observable_threads": 1,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {
+        "sup-gospod-e-balgarin": {
+          "playable_card_id": "sup-gospod-e-balgarin",
+          "endpoints": {
+            "reference_amusement": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            },
+            "playful_callback": {
+              "pairs": 1,
+              "threads": 1,
+              "reference": 0,
+              "control": 0,
+              "difference_percentage_points": 0.0,
+              "thread_sign_test": {
+                "positive_threads": 0,
+                "negative_threads": 0,
+                "tied_threads": 1,
+                "p_one_sided": 1.0,
+                "p_holm_frame": 1.0,
+                "p_holm_all_frames": 1.0
+              },
+              "blocking_reasons": [
+                "bootstrap_lower_bound_not_positive",
+                "largest_thread_omission_not_positive",
+                "frame_holm_p_exceeds_alpha",
+                "all_frames_holm_p_exceeds_alpha"
+              ]
+            }
+          }
+        }
+      },
+      "holm_card_endpoint_tests": 2,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
+    },
+    {
+      "id": "reddit-humor-bulgarianmemes",
+      "community": "r/BulgarianMemes",
+      "platform": "Reddit",
+      "sampling_frame": "First 100 archived comments per calendar month, 2022–2025; one pair per distinct thread.",
+      "reply_window": "48 hours, direct replies from identifiable other accounts",
+      "screened_quiz_cards": 131,
+      "observable_pairs": 0,
+      "observable_threads": 0,
+      "parent_outcome_counts": {
+        "reference": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        },
+        "control": {
+          "reference_amusement": 0,
+          "playful_callback": 0,
+          "both_endpoints": 0
+        }
+      },
+      "families": {},
+      "holm_card_endpoint_tests": 0,
+      "qualifying_card_ids": [],
+      "qualifying_endpoints_by_card": {}
     }
   ]
 }
