@@ -246,6 +246,7 @@
             <button type="button" class="button button-primary" data-start="quick" id="play-quick">Quick play</button>
             <button type="button" class="button button-quiet" data-start="full" id="play-full">All memes</button>
             <button type="button" class="button button-quiet" data-start="phrases" id="play-phrases">Common phrases</button>
+            <button type="button" class="button button-quiet" data-start="jokes" id="play-jokes">Recognize the joke</button>
             <button type="button" class="button button-quiet" data-start="funny" id="play-funny" hidden>Funny round</button>
           </div>
         </div>
@@ -327,6 +328,7 @@
         <label for="guide-filter">Show</label>
         <select id="guide-filter" class="top-button">
           <option value="all">All replies</option>
+          <option value="jokes">Recognize the joke</option>
           <option value="phrases">Common phrases · most matching pages first</option>
         </select>
       </div>
@@ -339,6 +341,328 @@
 
   <footer><div class="wrap"><span>Bulgarian Meme Arcade</span><a href="#guide" id="footer-guide">Reply guide and sources</a><a href="https://davste93.github.io/bulgarian-meme-arcade/reaction-study.html">Funny round evidence</a></div></footer>
 
+  <script type="application/json" id="joke-bank">[
+  {
+    "id": "recognize-joke-pork-cabbage",
+    "setting": "Recognize the joke",
+    "prompt": "Двете смени са от по десет души. На едната раздават по 200 лева бонус, на другата — нищо. Началникът поздравява и двете смени за стоте лева на човек. Кой стар виц ти идва наум?",
+    "hint": "Each shift has ten people. One shift gets a bonus of 200 leva each. The other gets zero. The boss congratulates both shifts on getting 100 leva per person. Which old joke comes to mind?",
+    "answer": "Средно ядем свинско със зеле",
+    "distractors": [
+      "Няма нищо по-хубаво от лошото време!",
+      "Нека силата бъде с теб!",
+      "Майтап бе, Уили!"
+    ],
+    "detail": "Във вица единият изяжда свинското, другият — зелето, а по статистика и двамата са яли свинско със зеле. Същата сметка скрива кой е получил целия бонус.",
+    "example": "",
+    "origin": "CLASSLA-web.2.0.bg.7480260 (toyotabg.eu) — аналогията е за средната скорост на таблото. CLASSLA-web.2.0.bg.1374989 (agri.bg) — оспорват обявена средна печалба на земеделците. CLASSLA-web.2.0.bg.11139933 (rudozemdnes.bg) — сравнява растящите средни доходи с увеличаващата се бедност.",
+    "source": "https://toyotabg.eu/viewtopic.php?p=369089&sid=5d96d1f5f5a92ee975a6895478529146"
+  },
+  {
+    "id": "recognize-joke-crisan-cucumber",
+    "setting": "Recognize the joke",
+    "prompt": "На изпита по география питат за Дунав. Ученикът почва с „Дунав е река, от реките се полива, а с поливане се гледат домати“ и продължава с единствения си научен урок. Кой скеч разиграва?",
+    "hint": "A geography exam asks about the Danube. A student starts with ‘The Danube is a river, rivers supply water for irrigation, and you use irrigation to grow tomatoes’ and moves on to the one lesson they learned. Which sketch are they acting out?",
+    "answer": "Мирча Кришан и краставицата",
+    "distractors": [
+      "Средно ядем свинско със зеле",
+      "Keep calm and чакайте баницата!",
+      "Това е Спарта!"
+    ],
+    "detail": "В скеча на Мирча Кришан ученикът извърта всеки въпрос към краставицата, единствената тема, за която има готов отговор.",
+    "example": "",
+    "origin": "CLASSLA-web.2.0.bg.9413752 (bgcanada.com) — препоръчват няколко подготвени теми за интервю. CLASSLA-web.2.0.bg.7436511 (bgaudio.org) — парафраза на скеча за изчисляване на мембранен абсорбер. CLASSLA-web.2.0.bg.7242485 (old.duma.bg) — за повтарящи се политически реплики около председателството на ЕС.",
+    "source": "https://www.bgcanada.com/pforum/viewtopic.php?t=39184&sid=97ffb105d5416fb04ea273b3eec4b818"
+  },
+  {
+    "id": "recognize-joke-bulgarian-forum",
+    "setting": "Recognize the joke",
+    "prompt": "Питаш в три форума как да свържеш грамофон. В английския ти пращат схема, в руския ти пращат схема и питат какъв модел имаш, а в българския вече четвърта страница обсъждат как изобщо са ти дали диплома. Кой виц се разиграва?",
+    "hint": "You ask three forums how to hook up a turntable. The English forum sends a diagram, the Russian forum sends a diagram and asks what model you own, and the Bulgarian forum is four pages deep into how you ever got a diploma. Which joke is playing out?",
+    "answer": "В българския форум ти обясняват колко си прост",
+    "distractors": [
+      "Чък Норис.",
+      "Нека силата бъде с теб!",
+      "Майтап бе, Уили!"
+    ],
+    "detail": "Във вица англоезичният форум дава отговор, руският отговаря и на свой ред пита нещо, а българският обяснява на питащия колко е прост.",
+    "example": "",
+    "origin": "CLASSLA-web.2.0.bg.1497767 (agri.bg) — при молба за съвет от хора със земеделски опит. CLASSLA-web.2.0.bg.14010827 (forum.predavatel.com) — в спор за телевизионен канал. CLASSLA-web.2.0.bg.7475568 (toyotabg.eu) — в отговор на отношението към питащ за круиз контрол.",
+    "source": "https://agri.bg/forum/topic/4256?page=2"
+  },
+  {
+    "id": "recognize-joke-money-circulation",
+    "setting": "Recognize the joke",
+    "prompt": "Клубът плаща на читалището за залата. Читалището плаща същата сума на клуба, за да води репетицията. В края на месеца и двете организации отчитат завиден оборот. Коя реплика от виц описва схемата?",
+    "hint": "A club pays a community center for use of its hall. The center pays the club the same amount to lead the rehearsal. At the end of the month, both report impressive turnover. Which line from a joke describes the arrangement?",
+    "answer": "Въртим тука едни пари",
+    "distractors": [
+      "Нерде Ямбол, нерде Стамбул!",
+      "Всичката Мара втасала…",
+      "Майтап бе, Уили!"
+    ],
+    "detail": "Репликата се употребява, когато едни и същи пари минават през няколко ръце, а смисълът на прехвърлянето остава съмнителен.",
+    "example": "",
+    "origin": "CLASSLA-web.2.0.bg.5762445 (mcu-bg.com) — за финансиране между ЕС и Обединеното кралство и лобиране. CLASSLA-web.2.0.bg.6742075 (img.bnr.bg) — за държавна глоба, която държавата на практика плаща на себе си. CLASSLA-web.2.0.bg.10095459 (skodaclub.bg) — за отчетен ръст на жизнения стандарт.",
+    "source": "http://mcu-bg.com/mcu_site/viewtopic.php?p=259155&sid=c3763ccc2f15d7b582c17b60e3c2b973"
+  },
+  {
+    "id": "recognize-joke-you-shall-not-pass",
+    "setting": "Recognize the joke",
+    "prompt": "Котаракът застава насред коридора с пръчка от играчка пред лапите. Кучето опитва да мине и той удря пръчката в пода. Какво би казал Гандалф от „Властелинът на пръстените“, ако озвучаваше котарака?",
+    "hint": "The cat stands in the hallway with a toy stick between its paws. The dog tries to get past, and the cat strikes the floor with the stick. What would Gandalf from The Lord of the Rings say if he voiced the cat?",
+    "answer": "You shall not pass!",
+    "distractors": [
+      "Нека силата бъде с теб!",
+      "Нерде Ямбол, нерде Стамбул!",
+      "Keep calm and чакайте баницата!"
+    ],
+    "detail": "Гандалф спира Балрога на моста в Мория. Репликата му се лепва на всяка достатъчно театрална преграда.",
+    "example": "",
+    "origin": "CLASSLA-web.2.0.bg.7661920 (anrieff.net) — стени пречат на сигнала между устройства. CLASSLA-web.2.0.bg.4202982 (werock.bg) — митрополит е представен като Гандалф, който препречва входа за концерт. CLASSLA-web.2.0.bg.10595103 (knigi-igri.bg) — герой в ролева игра поема ударите на противниците.",
+    "source": "https://hdl.handle.net/11356/2079"
+  },
+  {
+    "id": "recognize-joke-barzi-i-yarostni",
+    "setting": "Recognize the joke",
+    "prompt": "Двама души се надбягват с колички в супермаркета. Единият взема завоя покрай консервите на три колела. Кое заглавие на филмова поредица ще сложиш на клипа?",
+    "hint": "Two people are racing shopping carts in the supermarket. One takes the corner past the canned goods on three wheels. What film franchise title would you put on the clip?",
+    "answer": "Бързи и яростни",
+    "distractors": [
+      "Мирча Кришан и краставицата",
+      "В българския форум ти обясняват колко си прост",
+      "Майтап бе, Уили!"
+    ],
+    "detail": "Заглавието на поредицата за улични гонки прави от един завой в супермаркета холивудска каскада.",
+    "example": "",
+    "origin": "3 употреби на 3 сайта. brato.bg (CLASSLA-web.2.0.bg.3558368, проверочна извадка) пренася дрифта върху трактора на дядо. kvo.bg (CLASSLA-web.2.0.bg.444596) предлага на шега Москвич от седмия филм с предно, задно и странично предаване. dacia-bg.com (CLASSLA-web.2.0.bg.9728722) използва заглавието като шеговита мярка за мощността на семеен автомобил.",
+    "source": "https://kvo.bg/vicove/vicWL02dI/prodavam-moskvich-aleko-ot-barzi-i"
+  },
+  {
+    "id": "recognize-joke-loshoto-vreme",
+    "setting": "Recognize the joke",
+    "prompt": "На пикника завалява и всички се натъпкват под една беседка. Вадите баницата, а на отсрещната поляна излиза дъга. Кое заглавие на български роман и филм ще цитираш?",
+    "hint": "It starts raining at your picnic, so everyone squeezes into a gazebo. You take out the banitsa just as a rainbow appears across the meadow. What Bulgarian novel and film title would you quote?",
+    "answer": "Няма нищо по-хубаво от лошото време!",
+    "distractors": [
+      "You shall not pass!",
+      "Хитрата сврака — с двата крака!",
+      "Нерде Ямбол, нерде Стамбул!"
+    ],
+    "detail": "Заглавието на романа на Богомил Райнов и на екранизацията му обръща оплакването от дъжда в шеговита похвала.",
+    "example": "",
+    "origin": "3 употреби на 3 сайта. kapana.bg (CLASSLA-web.2.0.bg.4702955, проверочна извадка) добавя условие за рима след поетично четене. forum.bg-turist.com (CLASSLA-web.2.0.bg.13817453) предлага майтапчийско заглавие за пътепис от рилския клек. inews.bg (CLASSLA-web.2.0.bg.3275653, проверочна извадка) описва с него ентусиаст, който влиза в морето в мразовито време.",
+    "source": "https://forum.bg-turist.com/viewtopic.php?p=57872&sid=49624c156ffad21a15f6b4d8225bc6b4"
+  },
+  {
+    "id": "recognize-joke-mara-vtasala",
+    "setting": "Recognize the joke",
+    "prompt": "В читалището покривът тече, а сцената е затворена. На събранието някой предлага да започнете с избора на нов цвят за завесите. С коя поговорка за Мара ще го посрещнеш?",
+    "hint": "The roof of the community center leaks and the stage is closed. At a meeting someone suggests starting by picking a new color for the curtains. What saying about Mara would you answer with?",
+    "answer": "Всичката Мара втасала…",
+    "distractors": [
+      "Майтап бе, Уили!",
+      "Нека силата бъде с теб!",
+      "Няма нищо по-хубаво от лошото време!"
+    ],
+    "detail": "Казваш го, когато важните неща още висят, а някой вече се е хванал с подробностите. „Та до завесите опряхме“ пасва като продължение.",
+    "example": "",
+    "origin": "3 употреби на 3 сайта. novini.bg (CLASSLA-web.2.0.bg.4896225) иронизира суперкомпютър на фона на безработицата. forum.vwclub.bg (CLASSLA-web.2.0.bg.12007595) се присмива на приоритета, даден на техническите прегледи при слаб контрол в други области. bulforum.com (CLASSLA-web.2.0.bg.10043650, проверочна извадка) използва варианта „цялата Мара втасала“ за оплакване от пощите, докато по-важни системи са в лошо състояние.",
+    "source": "https://novini.bg/biznes/biznes_tehnologii/606804?utm_source=related_content&utm_medium=click_on_related_articles&utm_campaign=content_promo"
+  },
+  {
+    "id": "recognize-joke-gospod-shlifer",
+    "setting": "Recognize the joke",
+    "prompt": "Крис намери дистанционното за климатика и вече кара всички да подават молба за два градуса надолу. Какво ще кажеш, че е направил според него самия?",
+    "hint": "Kris found the air conditioner remote and now makes everyone submit a request to turn it down two degrees. What would you say he thinks he’s done?",
+    "answer": "Хванал Господ за шлифера!",
+    "distractors": [
+      "Мирча Кришан и краставицата",
+      "Хитрата сврака — с двата крака!",
+      "Грешката е вярна."
+    ],
+    "detail": "Преувеличението се подиграва на човек, който се държи така, сякаш дребният му успех го е направил недосегаем.",
+    "example": "",
+    "origin": "3 употреби на 3 сайта. bulforum.com (CLASSLA-web.2.0.bg.10046598, проверочна извадка) се бъзика с човек, който изтъква възрастта си в разговор за коли. penkiller.com (CLASSLA-web.2.0.bg.10127304) осмива самоувереността на аудиоентусиасти. sofia24.bg (CLASSLA-web.2.0.bg.6636511) придружава с изписан смях присмеха към поза и автомобил в материал за телевизионна двойка.",
+    "source": "https://www.bulforum.com/topic/74391-%D1%83%D0%B4%D0%BE%D0%B2%D0%BE%D0%BB%D1%81%D1%82%D0%B2%D0%B8%D0%B5-%D0%BE%D1%82-%D1%88%D0%BE%D1%84%D0%B8%D1%80%D0%B0%D0%BD%D0%B5%D1%82%D0%BE/page/25/"
+  },
+  {
+    "id": "recognize-joke-nerde-yambol",
+    "setting": "Recognize the joke",
+    "prompt": "Мишо качва снимка на надуваемия си басейн и пише, че вече има собствено Черноморие. С коя реплика, в която се споменават два града, ще му отговориш?",
+    "hint": "Misho posts a photo of his inflatable pool and says he now has his own Black Sea coast. What saying that names two cities would you reply with?",
+    "answer": "Нерде Ямбол, нерде Стамбул!",
+    "distractors": [
+      "Чък Норис.",
+      "В българския форум ти обясняват колко си прост",
+      "Майтап бе, Уили!"
+    ],
+    "detail": "Съпоставянето на Ямбол и Стамбул подчертава огромната разлика между две неща, които някой е решил да сравнява.",
+    "example": "",
+    "origin": "3 употреби на 3 сайта. e-kak.info (CLASSLA-web.2.0.bg.5708360) се шегува с объркването на Владая с място край Варна. forum.gong.bg (CLASSLA-web.2.0.bg.10215461, проверочна извадка) пренася лафа върху Бурса и Манчестър в сравнение на двама футболисти. veselinvalev.blog.bg (CLASSLA-web.2.0.bg.14145189) прави каламбура „Аполинерде Ямбол“ при литературно сравнение.",
+    "source": "https://www.e-kak.info/forum/viewtopic.php?p=28172&sid=2efcf4b604f4cd9c2f13ddd52d61c088"
+  },
+  {
+    "id": "recognize-joke-hitrata-svraka",
+    "setting": "Recognize the joke",
+    "prompt": "За да не мие чиниите, Сашо скрива мръсната тава в изключената фурна. На другия ден включва фурната и сам трябва да изстърже загорялата тава. С коя поговорка за птица ще го подкачиш?",
+    "hint": "To get out of washing up, Sasho hides the dirty baking tray in the oven. The next day he turns the oven on and ends up having to scrape the burnt tray himself. What saying about a bird would you use to tease him?",
+    "answer": "Хитрата сврака — с двата крака!",
+    "distractors": [
+      "В българския форум ти обясняват колко си прост",
+      "Бъг в Матрицата.",
+      "Грешката е вярна."
+    ],
+    "detail": "Свраката се мисли за хитра, а се озовава в капана и с двата крака. Поговорката пасва, когато собствената хитрина на някого му докара по-голяма беля.",
+    "example": "",
+    "origin": "3 употреби на 3 сайта. forum.gong.bg (CLASSLA-web.2.0.bg.10201983) се присмива на футболисти, които лежат като препарирани, за да бавят мача, но и това не стига. zachatie.org (CLASSLA-web.2.0.bg.9221803) използва поговорката за сметките на волейболисти да избегнат мач с Бразилия. story.rozali.com (CLASSLA-web.2.0.bg.12623266) я обръща към себе си в семеен разговор и добавя римуваното „остава сама да си кряка“.",
+    "source": "https://forum.gong.bg/viewtopic.php?p=7654678&sid=384d747cbcba929e22454ddc34ea5d87"
+  },
+  {
+    "id": "recognize-haide_willy",
+    "setting": "Recognize the joke",
+    "prompt": "Казваш на брат си, че фризьорката е обръснала само половината ти глава. Той вече иска снимка. С коя реплика от „Алф“ признаваш, че го будалкаш?",
+    "hint": "You tell your brother that your hairdresser shaved only half your head. He already wants a photo. Which line from ALF lets him know you’re pulling his leg?",
+    "answer": "Майтап бе, Уили!",
+    "distractors": [
+      "Бързи и яростни",
+      "Нека силата бъде с теб!",
+      "Хванал Господ за шлифера!"
+    ],
+    "detail": "В българския дублаж Алф разкрива шегата си, като се обръща към Уили. Името остава, дори когато отсреща е брат ти.",
+    "example": "",
+    "origin": "board-bg.farmerama.com (CLASSLA-web.2.0.bg.14442916) — оттегля шеговито обвинение след преяждане. locke.blog.bg (CLASSLA-web.2.0.bg.10860368) — разкрива измислена кражба на компромати. motoforum-bg.com (CLASSLA-web.2.0.bg.12700944) — оттегля закачка в спор кое е по-бързо, BMW или Kawasaki.",
+    "source": "https://board-bg.farmerama.com/threads/mushnu4ka.17263/page-3"
+  },
+  {
+    "id": "recognize-owls",
+    "setting": "Recognize the joke",
+    "prompt": "Купуваш робот прахосмукачка с обещание за безшумна работа. Тя издава звук на трактор. С коя реплика от „Туин Пийкс“ коментираш разликата между реклама и действителност?",
+    "hint": "You buy a robot vacuum advertised as silent. It sounds like a tractor. Which Twin Peaks line sums up the gap between the ad and reality?",
+    "answer": "Совите не са това, което са.",
+    "distractors": [
+      "Keep calm and чакайте баницата!",
+      "Майтап бе, Уили!",
+      "Бързи и яростни"
+    ],
+    "detail": "Репликата от „Туин Пийкс“ придава загадъчност и на най-дребното разминаване между видимото и действителното.",
+    "example": "",
+    "origin": "bladeforum.bg (CLASSLA-web.2.0.bg.10407409) — противопоставя характеристиките на ножовете на удобството при употреба. forum.setcombg.com (CLASSLA-web.2.0.bg.13648730) — иронизира опростените сравнения между телевизионни панели. forum.king-bg.info (CLASSLA-web.2.0.bg.13449603) — пренася репликата в шеговита прогноза за поредния обрат в „Убийствен пъзел“.",
+    "source": "https://bladeforum.bg/index.php/topic,389.225.html?PHPSESSID=r9jv8tvltpoj3ntks9icsf8qu0"
+  },
+  {
+    "id": "recognize-late_child_strict",
+    "setting": "Recognize the joke",
+    "prompt": "Съквартирантът ти се сеща, че иска парче от тортата, точно когато миеш празната чиния. Как му съобщаваш, че моментът отдавна е минал, с реплика от „Топло“?",
+    "hint": "Your roommate asks for a piece of cake just as you’re washing the empty plate. Which line from Toplo tells them they’ve missed their chance?",
+    "answer": "Късно е, чадо, мандалото хлопна.",
+    "distractors": [
+      "Всичката Мара втасала…",
+      "Майтап бе, Уили!",
+      "Хитрата сврака — с двата крака!"
+    ],
+    "detail": "Хлопналото мандало означава, че вратата вече е залостена и си изпуснал момента. Обръщението „чадо“ превръща дребното закъснение в присъда.",
+    "example": "",
+    "origin": "dnes.dir.bg (CLASSLA-web.2.0.bg.7789005) — описва с репликата закъснялата промяна на курса около Брекзит. fakti.bg (CLASSLA-web.2.0.bg.3142833) — обявява за изпуснат момента за реакция на валутния пазар. bulforum.com (CLASSLA-web.2.0.bg.10008009) — заявява с варианта „мандалото лопна“, че вече е поръчал аксесоарите, за които го разубеждават.",
+    "source": "https://dnes.dir.bg/comments/tereza-mey-tarsi-varianti-za-asotsiirane-s-es"
+  },
+  {
+    "id": "recognize-mistake",
+    "setting": "Recognize the joke",
+    "prompt": "На таблото пише, че автобусът идва след минус две минути. Шофьорът потвърждава, че графикът наистина е объркан. С кой парадокс потвърждаваш самата грешка?",
+    "hint": "The board says the bus will arrive in minus two minutes. The driver confirms the timetable really is wrong. What paradox do you say when a mistake checks out?",
+    "answer": "Грешката е вярна.",
+    "distractors": [
+      "Бъг в Матрицата.",
+      "Всичката Мара втасала…",
+      "Късно е, чадо, мандалото хлопна."
+    ],
+    "detail": "Лафът потвърждава грешката с две уж несъвместими думи. Кажи го тържествено и дребната нелепица ще прозвучи като официално решение.",
+    "example": "",
+    "origin": "lancia-bg.com (CLASSLA-web.2.0.bg.10438483) — обобщава разминаване в показанията на дебитомерите. dnevnik.bg (CLASSLA-web.2.0.bg.7051360) — обявява нарочно сбъркано име за сполучлив прякор. forum.bg-turist.com (CLASSLA-web.2.0.bg.13813071) — с парадокса преоценява кои функции на туристически уред си струват.",
+    "source": "http://www.lancia-bg.com/forum/viewtopic.php?p=197447&sid=b0f2cffea33904ae609bcfd2c1e688a0"
+  },
+  {
+    "id": "recognize-matrix",
+    "setting": "Recognize the joke",
+    "prompt": "Минаваш два пъти покрай една и съща пейка и двата пъти виждаш как един и същ гълъб краде една и съща пържена картофка. Какво филмово обяснение даваш на това дежавю?",
+    "hint": "You pass the same bench twice and both times see the same pigeon steal the same French fry. What movie-inspired explanation do you give for the déjà vu?",
+    "answer": "Бъг в Матрицата.",
+    "distractors": [
+      "Всичката Мара втасала…",
+      "Хванал Господ за шлифера!",
+      "Грешката е вярна."
+    ],
+    "detail": "В „Матрицата“ дежавюто подсказва промяна в симулацията. Затова и повторението с гълъба звучи като повреда в симулацията.",
+    "example": "",
+    "origin": "ramania-bg.com (CLASSLA-web.2.0.bg.11874253) — вижда политическо дежавю в обсъждани кандидатури. dnevnik.bg (CLASSLA-web.2.0.bg.7056818) — обяснява като повреда в симулацията странен спор за публичността на цена. forum.gigadrinks.com (CLASSLA-web.2.0.bg.14173961) — приписва размината среща на промени в симулацията покрай Края на света.",
+    "source": "https://www.ramania-bg.com/topic/114118-%D0%B0%D0%BA%D0%BE-%D0%B8%D0%B7%D0%B1%D0%BE%D1%80%D0%B8%D1%82%D0%B5-%D0%B1%D1%8F%D1%85%D0%B0-%D0%B4%D0%BD%D0%B5%D1%81-%D0%B7%D0%B0-%D0%BA%D0%BE%D0%B3%D0%BE-%D0%B1%D0%B8%D1%85%D1%82%D0%B5-%D0%B3%D0%BB%D0%B0%D1%81%D1%83%D0%B2%D0%B0%D0%BB%D0%B8-%D1%81%D0%B5%D0%BF%D1%82%D0%B5%D0%BC%D0%B2%D1%80%D0%B8-2021/page/3/"
+  },
+  {
+    "id": "recognize-sparta",
+    "setting": "Recognize the joke",
+    "prompt": "Жоро казва, че е лудост да се редите в шест сутринта за банички. Какво му отвръщаш като Леонид от „300“?",
+    "hint": "Zhoro says it’s madness to line up for banitsa at six in the morning. How do you answer as Leonidas from 300?",
+    "answer": "Това е Спарта!",
+    "distractors": [
+      "Чък Норис.",
+      "Мирча Кришан и краставицата",
+      "В българския форум ти обясняват колко си прост"
+    ],
+    "detail": "Във филма „300“ Леонид отговаря така на обвинение в лудост. Извън филма същият боен вик превръща и чакането за закуска в епична сцена.",
+    "example": "",
+    "origin": "carpbg.com (CLASSLA-web.2.0.bg.5722664) — обявява необичайно силен шаран за Спарта. dnevnik.bg (CLASSLA-web.2.0.bg.7050949) — преиграва диалога за лудостта и Спарта покрай струпване на 300 души. forumnauka.bg (CLASSLA-web.2.0.bg.10968082) — преиграва възгласа за лудост след изненадващ резултат в дискусия за древна ДНК.",
+    "source": "https://www.carpbg.com/forum/viewtopic.php?p=539649&sid=80e2236f2b4d212e29a35debf3ea6db3"
+  },
+  {
+    "id": "recognize-chuck",
+    "setting": "Recognize the joke",
+    "prompt": "Колега разказва за човек, който може да включи USB кабел от първия път, дори в компютър без USB порт. Кой екшън герой върши такива невъзможни неща в поредицата от вицове?",
+    "hint": "A colleague describes a man who can plug in a USB cable on the first try, even on a computer with no USB port. Which action star performs impossible feats like this in a recurring series of jokes?",
+    "answer": "Чък Норис.",
+    "distractors": [
+      "Совите не са това, което са.",
+      "Нерде Ямбол, нерде Стамбул!",
+      "В българския форум ти обясняват колко си прост"
+    ],
+    "detail": "В тези вицове Чък Норис може да наруши дори законите на физиката, а разказвачът поднася измислицата като факт.",
+    "example": "",
+    "origin": "m.dnes.bg (CLASSLA-web.2.0.bg.3923604) — по образец на Норис приписва на политик гасене на пожари с крошета. pickup-project.net (CLASSLA-web.2.0.bg.13497780) — представя Смъртта като уплашена да съобщи на Норис, че е умрял. forum.vwclub.bg (CLASSLA-web.2.0.bg.11975027) — предлага тапет с Норис, който да пази поверителни файлове.",
+    "source": "https://m.dnes.bg/comments.php?id=162839&cp=2"
+  },
+  {
+    "id": "recognize-joke-force",
+    "setting": "Recognize the joke",
+    "prompt": "Утре е първият ден на един приятел като електротехник. Искаш да му пожелаеш късмет така, сякаш го изпращаш на мисия с джедаите. Какво му пишеш?",
+    "hint": "A friend starts work as an electrician tomorrow. How do you wish him luck as if you were sending him on a Jedi mission?",
+    "answer": "Нека силата бъде с теб!",
+    "distractors": [
+      "Хванал Господ за шлифера!",
+      "Нерде Ямбол, нерде Стамбул!",
+      "Хитрата сврака — с двата крака!"
+    ],
+    "detail": "Пожеланието на джедаите върши двойна работа, когато приятелят ще работи с ток.",
+    "example": "",
+    "origin": "CLASSLA-web.2.0.bg.5677669 (mazeto.net) — игра на думи за енергиен монопол. CLASSLA-web.2.0.bg.14344083 (mercedes-bulgaria.com) — закачка в разговор за автомобилен проект. CLASSLA-web.2.0.bg.12619513 (story.rozali.com) — финал на измислен диалог.",
+    "source": "https://mazeto.net/index.php/topic,6685.0.html?PHPSESSID=oooepb3p9s84uf3g5g63l3v3d3"
+  },
+  {
+    "id": "recognize-joke-keep-calm",
+    "setting": "Recognize the joke",
+    "prompt": "Баницата още е във фурната, а гостите обикалят печката. Правиш им плакат с корона и преработваш стария британски лозунг за самообладание. Какво пише под короната?",
+    "hint": "The banitsa is still baking and your guests are circling the oven. You make a crown-topped poster adapting the British slogan about staying calm. What does it say?",
+    "answer": "Keep calm and чакайте баницата!",
+    "distractors": [
+      "Совите не са това, което са.",
+      "Грешката е вярна.",
+      "Няма нищо по-хубаво от лошото време!"
+    ],
+    "detail": "Шаблонът запазва английското начало „Keep calm and…“. Вместо „carry on“ идва конкретното изпитание на търпението.",
+    "example": "",
+    "origin": "CLASSLA-web.2.0.bg.13850411 (forum.radiogong.net) — „чакаме билетите“ във футболен форум. CLASSLA-web.2.0.bg.12706422 (shadowdance.info) — „teach history“. CLASSLA-web.2.0.bg.1812794 (dnes.bg) — политическо „blame everything on Russia“. Надписът за баницата е измислен за играта.",
+    "source": "http://forum.radiogong.net/search.php?author_id=3958&sr=posts&sid=68388aa430e3d01c0875d1f3d93b98e7"
+  }
+]</script>
   <script type="application/json" id="funny-round-cards">[]</script>
   <script type="application/json" id="question-bank">
 [
@@ -2680,11 +3004,12 @@
 
     const questions = JSON.parse(document.getElementById('question-bank').textContent);
 
+    const jokeQuestions = JSON.parse(document.getElementById('joke-bank').textContent);
     const memeQuestions = questions.filter(question => !question.phraseOnly);
     const phraseQuestions = questions.filter(question => question.phraseFamily);
     const funnyCardIds = new Set(JSON.parse(document.getElementById('funny-round-cards').textContent));
     const funnyQuestions = questions.filter(question => funnyCardIds.has(question.id));
-    const modeLabels = { funny: 'Funny round', phrases: 'Common phrases', quick: 'Quick play', full: 'Group chat edition', retry: 'Retry round' };
+    const modeLabels = { jokes: 'Recognize the joke', funny: 'Funny round', phrases: 'Common phrases', quick: 'Quick play', full: 'Group chat edition', retry: 'Retry round' };
     const quickSize = 6;
     const byId = (id) => document.getElementById(id);
     const screens = ['home', 'play', 'results', 'guide'];
@@ -2722,12 +3047,13 @@
       return copy;
     }
 
-    const roundPools = { quick: memeQuestions, full: memeQuestions, phrases: phraseQuestions, funny: funnyQuestions };
+    const roundPools = { jokes: jokeQuestions, quick: memeQuestions, full: memeQuestions, phrases: phraseQuestions, funny: funnyQuestions };
     function startRun(mode, selection = roundPools[mode]) {
       if (!selection?.length || (mode === 'funny' && selection.length < 2)) return;
       const deck = shuffle(selection);
       run = {
         mode,
+        jokeRound: mode === 'jokes' || (mode === 'retry' && run.jokeRound),
         phraseRound: mode === 'phrases' || (mode === 'retry' && run.phraseRound),
         deck: mode === 'quick' ? deck.slice(0, quickSize) : deck,
         index: 0,
@@ -2743,7 +3069,7 @@
     }
 
     function updateHud() {
-      byId('progress-label').textContent = `${run.phraseRound ? 'Common phrases · ' : ''}Question ${run.index + 1} of ${run.deck.length}`;
+      byId('progress-label').textContent = `${run.phraseRound ? 'Common phrases · ' : run.jokeRound ? 'Recognize the joke · ' : ''}Question ${run.index + 1} of ${run.deck.length}`;
       byId('score').textContent = run.score;
       byId('streak').textContent = run.streak;
       const progress = byId('progress');
@@ -2925,7 +3251,7 @@
 
     function openGuide() {
       if (activeScreen === 'guide') return;
-      byId('guide-filter').value = activeScreen !== 'home' && run?.phraseRound ? 'phrases' : 'all';
+      byId('guide-filter').value = activeScreen !== 'home' && run?.jokeRound ? 'jokes' : activeScreen !== 'home' && run?.phraseRound ? 'phrases' : 'all';
       renderGuide();
       returnFromGuide = activeScreen;
       byId('guide-return').textContent = activeScreen === 'play' ? 'Resume quiz' : activeScreen === 'results' ? 'Back to results' : 'Back to menu';
@@ -2935,7 +3261,7 @@
     function renderGuide() {
       const entries = byId('guide-filter').value === 'phrases'
         ? [...phraseQuestions].sort((a, b) => b.evidence.documents - a.evidence.documents)
-        : questions;
+        : byId('guide-filter').value === 'jokes' ? jokeQuestions : [...questions, ...jokeQuestions];
       byId('guide-grid').replaceChildren(...entries.map((question) => {
         const card = document.createElement('article');
         card.className = 'guide-card';
@@ -3052,11 +3378,13 @@
       byId('play-funny').textContent = `Funny round · ${funnyQuestions.length}`;
       byId('play-funny').hidden = false;
     }
+    byId('play-jokes').textContent = `Recognize the joke · ${jokeQuestions.length}`;
     byId('play-quick').textContent = `Quick play · ${quickSize}`;
     byId('play-full').textContent = `All memes · ${memeQuestions.length}`;
     byId('play-phrases').textContent = `Common phrases · ${phraseQuestions.length}`;
     updateSoundButton();
     if (location.hash === '#guide') openGuide();
+    if (location.hash === '#jokes') startRun('jokes');
   </script>
 </body>
 </html>
