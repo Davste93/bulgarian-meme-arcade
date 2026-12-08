@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "endpoint": "reference_amusement",
+  "decision": "insufficient_evidence",
+  "selected_sample": null,
+  "playable_card_ids": [],
+  "screened_lexical_families": 21,
+  "screened_quiz_cards": 131,
+  "families_with_observable_pairs": 10,
+  "playable_families_with_observable_pairs": 7,
+  "minimum_qualifying_families": 2,
+  "thread_sign_test_alpha": 0.05,
+  "selection_rule": "Require a positive lower bound on the 95% thread-bootstrap lift interval and positive lift after removing each tied largest thread in turn. Require an exact one-sided sign test of the thread-level paired differences, excluding ties and using Holm adjustment across observed playable families within the same sample. Use a single community and sampling frame. Family-level estimates require parents with a single identifiable reference family. Prefer the eligible sample with the most distinct playable families, with sample ID breaking ties. Card IDs are sorted alphabetically.",
+  "samples": [
+    {
+      "id": "reddit-event",
+      "platform": "Reddit",
+      "community": "r/bulgaria",
+      "sampling_frame": "Previously reviewed applied uses from the 12 February 2024 parody event",
+      "reply_window": "48 hours after each parent comment",
+      "screened_families": 15,
+      "observable_pairs": 35,
+      "holm_playable_candidates": 0,
+      "families": {
+        "Бабини зъби": {
+          "pairs": 35,
+          "threads": 25,
+          "reference": 0,
+          "control": 1,
+          "difference_percentage_points": -2.86,
+          "bootstrap95_pp": [
+            -9.68,
+            0.0
+          ],
+          "leave_one_thread_out_range_pp": [
+            -3.12,
+            0.0
+          ],
+          "omit_largest_thread_pp": [
+            -3.12
+          ],
+          "playable_card_id": null,
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 1,
+            "tied_threads": 24,
+            "p_one_sided": 1.0,
+            "p_holm_playable": null
+          }
+        }
+      },
+      "qualifying_card_ids": []
+    },
+    {
+      "id": "reddit-general",
+      "platform": "Reddit",
+      "community": "r/bulgaria",
+      "sampling_frame": "Lexical hits in archived r/bulgaria windows from 2025",
+      "reply_window": "48 hours after each parent comment",
+      "screened_families": 15,
+      "observable_pairs": 4,
+      "holm_playable_candidates": 3,
+      "families": {
+        "Ама друг път": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": "drug-pat",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        },
+        "Бабини зъби": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": null,
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": null
+          }
+        },
+        "Всеки сам си преценя": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": "vseki",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        },
+        "Да, ама не": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": "da-ama",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        }
+      },
+      "qualifying_card_ids": []
+    },
+    {
+      "id": "forum.napravisam.bg",
+      "platform": "phpBB",
+      "community": "forum.napravisam.bg",
+      "sampling_frame": "24 archive-derived page samples across 6 frozen lexical probes",
+      "reply_window": "Next 4 visible posts on the same page, with attributable quotes",
+      "screened_families": 6,
+      "observable_pairs": 12,
+      "holm_playable_candidates": 2,
+      "families": {
+        "Бързи и яростни": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": null,
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": null
+          }
+        },
+        "Като Матросов": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": "meme-matrosov",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        },
+        "Няма такава държава": {
+          "pairs": 4,
+          "threads": 4,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "leave_one_thread_out_range_pp": [
+            0.0,
+            0.0
+          ],
+          "omit_largest_thread_pp": [
+            0.0
+          ],
+          "playable_card_id": "sup-nyama-takava-darzhava",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 4,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        },
+        "Чукча писател, не читател": {
+          "pairs": 6,
+          "threads": 6,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "leave_one_thread_out_range_pp": [
+            0.0,
+            0.0
+          ],
+          "omit_largest_thread_pp": [
+            0.0
+          ],
+          "playable_card_id": null,
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 6,
+            "p_one_sided": 1.0,
+            "p_holm_playable": null
+          }
+        }
+      },
+      "qualifying_card_ids": []
+    },
+    {
+      "id": "forum.vwclub.bg",
+      "platform": "phpBB",
+      "community": "forum.vwclub.bg",
+      "sampling_frame": "25 archive-derived page samples across 6 frozen lexical probes",
+      "reply_window": "Next 4 visible posts on the same page, with attributable quotes",
+      "screened_families": 6,
+      "observable_pairs": 17,
+      "holm_playable_candidates": 1,
+      "families": {
+        "Бързи и яростни": {
+          "pairs": 11,
+          "threads": 11,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "leave_one_thread_out_range_pp": [
+            0.0,
+            0.0
+          ],
+          "omit_largest_thread_pp": [
+            0.0
+          ],
+          "playable_card_id": null,
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 11,
+            "p_one_sided": 1.0,
+            "p_holm_playable": null
+          }
+        },
+        "Няма такава държава": {
+          "pairs": 2,
+          "threads": 2,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "leave_one_thread_out_range_pp": [
+            0.0,
+            0.0
+          ],
+          "omit_largest_thread_pp": [
+            0.0
+          ],
+          "playable_card_id": "sup-nyama-takava-darzhava",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 2,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        },
+        "Чукча писател, не читател": {
+          "pairs": 4,
+          "threads": 4,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "leave_one_thread_out_range_pp": [
+            0.0,
+            0.0
+          ],
+          "omit_largest_thread_pp": [
+            0.0
+          ],
+          "playable_card_id": null,
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 4,
+            "p_one_sided": 1.0,
+            "p_holm_playable": null
+          }
+        }
+      },
+      "qualifying_card_ids": []
+    },
+    {
+      "id": "reddit-expansion-cached_tree",
+      "platform": "Reddit",
+      "community": "r/bulgaria",
+      "sampling_frame": "Playable-card screen of 1885 comments in cached Reddit trees",
+      "reply_window": "48 hours after each parent comment",
+      "screened_quiz_cards": 131,
+      "observable_pairs": 0,
+      "holm_playable_candidates": 0,
+      "families": {},
+      "qualifying_card_ids": []
+    },
+    {
+      "id": "reddit-expansion-window",
+      "platform": "Reddit",
+      "community": "r/bulgaria",
+      "sampling_frame": "Playable-card screen of 8525 archived 2025 comments",
+      "reply_window": "48 hours after each parent comment",
+      "screened_quiz_cards": 131,
+      "observable_pairs": 2,
+      "holm_playable_candidates": 2,
+      "families": {
+        "story-andreshko": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": "story-andreshko",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        },
+        "sup-koy-mi-sra": {
+          "pairs": 1,
+          "threads": 1,
+          "reference": 0,
+          "control": 0,
+          "difference_percentage_points": 0.0,
+          "playable_card_id": "sup-koy-mi-sra",
+          "positive_lift": false,
+          "thread_sign_test": {
+            "positive_threads": 0,
+            "negative_threads": 0,
+            "tied_threads": 1,
+            "p_one_sided": 1.0,
+            "p_holm_playable": 1.0
+          }
+        }
+      },
+      "qualifying_card_ids": []
+    }
+  ]
+}

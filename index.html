@@ -156,7 +156,8 @@
     .feedback .bubble { background: var(--white); margin-top: 9px; }
     .source-note { color: var(--muted); font-size: 14px; }
     .feedback a { display: inline-block; margin-top: 7px; text-underline-offset: 3px; }
-    .feedback-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 15px; min-height: 25px; }
+    .feedback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 15px; min-height: 25px; }
+    #next-button { margin-inline-start: auto; }
     .keys { color: var(--muted); font-size: 13px; }
     kbd { font: 700 12px var(--mono); padding: 2px 4px; border: 1px solid #c9b9cd; border-radius: 3px; }
 
@@ -216,7 +217,7 @@
       .score-badge { min-width: 79px; min-height: 92px; }
       .score-badge strong { font-size: 29px; }
     }
-    @media (pointer: coarse) { .keys { display: none; } .feedback-actions { justify-content: flex-end; } }
+    @media (pointer: coarse) { .keys { display: none; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   </style>
 </head>
@@ -228,7 +229,7 @@
         <span>Meme<br>Arcade</span>
       </a>
       <nav class="top-actions" aria-label="Game navigation">
-        <button class="top-button" type="button" id="guide-button">Meme guide</button>
+        <button class="top-button" type="button" id="guide-button">Reply guide</button>
         <button class="top-button sound" type="button" id="sound-button" aria-pressed="false" aria-label="Game sound">Sound off</button>
       </nav>
     </div>
@@ -240,10 +241,12 @@
         <div class="hero-copy">
           <p class="mono eyebrow">Group chat edition</p>
           <h1 id="home-title" tabindex="-1">Bulgarian<br><span>Meme Arcade</span></h1>
-          <p class="hero-intro">The hike got ghosted. The landlord invented a fee. What do you send back? Pick the Bulgarian meme that fits.</p>
+          <p class="hero-intro">The hike got ghosted. The landlord invented a fee. What do you send back? Pick the Bulgarian meme that fits, or practise the everyday phrases people use in conversation.</p>
           <div class="hero-buttons">
             <button type="button" class="button button-primary" data-start="quick" id="play-quick">Quick play</button>
-            <button type="button" class="button button-quiet" data-start="full" id="play-full">Play all</button>
+            <button type="button" class="button button-quiet" data-start="full" id="play-full">All memes</button>
+            <button type="button" class="button button-quiet" data-start="phrases" id="play-phrases">Common phrases</button>
+            <button type="button" class="button button-quiet" data-start="funny" id="play-funny" hidden>Funny round</button>
           </div>
         </div>
         <div class="hero-chat">
@@ -319,8 +322,13 @@
 
     <section id="guide" aria-labelledby="guide-title" hidden>
       <div class="guide-header">
-        <h2 class="screen-title" id="guide-title" tabindex="-1">Meme guide</h2>
+        <h2 class="screen-title" id="guide-title" tabindex="-1">Reply guide</h2>
         <p>Find a line for the situation, see how it sounds, and copy it for your next chat.</p>
+        <label for="guide-filter">Show</label>
+        <select id="guide-filter" class="top-button">
+          <option value="all">All replies</option>
+          <option value="phrases">Common phrases · most matching pages first</option>
+        </select>
       </div>
       <div class="guide-grid" id="guide-grid"></div>
       <div class="guide-actions"><button class="button button-primary" type="button" id="guide-return">Back to menu</button></div>
@@ -329,8 +337,9 @@
     <p class="sr-only" role="status" id="announcement"></p>
   </main>
 
-  <footer><div class="wrap"><span>Bulgarian Meme Arcade</span><a href="#guide" id="footer-guide">Meme guide and sources</a></div></footer>
+  <footer><div class="wrap"><span>Bulgarian Meme Arcade</span><a href="#guide" id="footer-guide">Reply guide and sources</a></div></footer>
 
+  <script type="application/json" id="funny-round-cards">[]</script>
   <script type="application/json" id="question-bank">
 [
   {
@@ -347,7 +356,11 @@
       "Всеки сам си преценя.",
       "Продължаваме напред!",
       "При мижав интерес."
-    ]
+    ],
+    "evidence": {
+      "documents": 75,
+      "hosts": 41
+    }
   },
   {
     "id": "mijav",
@@ -491,7 +504,12 @@
       "Продължаваме напред!",
       "Kole, poluchi li?",
       "Съмтаймс люн, съмтаймс уин."
-    ]
+    ],
+    "phraseFamily": "ph-da-ama-ne",
+    "evidence": {
+      "documents": 30838,
+      "hosts": 2980
+    }
   },
   {
     "id": "ne-kupuvayte",
@@ -1050,7 +1068,11 @@
       "Викай неволята!",
       "О, неразумни юроде!",
       "При мижав интерес."
-    ]
+    ],
+    "evidence": {
+      "documents": 792,
+      "hosts": 409
+    }
   },
   {
     "id": "ref-nevolya",
@@ -1220,7 +1242,11 @@
       "Край, приключих за две минути.",
       "Най-после минах без никакви документи.",
       "Ясно, стига да имам лична карта."
-    ]
+    ],
+    "evidence": {
+      "documents": 5820,
+      "hosts": 550
+    }
   },
   {
     "id": "ref-gotovo",
@@ -1934,7 +1960,11 @@
       "Приказка за рибаря и рибката.",
       "Приключение в планината.",
       "Готварската книга на офиса."
-    ]
+    ],
+    "evidence": {
+      "documents": 857,
+      "hosts": 349
+    }
   },
   {
     "id": "story-chovek-na-put",
@@ -2224,6 +2254,423 @@
       "Тази машина е с две години гаранция.",
       "Кафето в склада стига до май."
     ]
+  },
+  {
+    "id": "phrase-nema-kak-da-stane",
+    "phraseFamily": "ph-nema-kak-da-stane",
+    "setting": "When the deadline is impossible",
+    "prompt": "Трябват три дни, за да изсъхне лепилото. Клиентът иска да вземе масата след час. Как му казваш, че е невъзможно?",
+    "hint": "The glue needs three days to dry. The customer wants to pick up the table in an hour. How do you tell them that’s impossible?",
+    "answer": "Няма как да стане.",
+    "detail": "“There’s no way that can happen.” Use it when the conditions make a plan impossible. In informal speech you may also hear „Нема как да стане.“",
+    "example": "„Може ли да стигнем до Варна за час?“ — „С кола няма как да стане.“",
+    "origin": "A news interview uses the phrase to explain why a new law cannot be prepared in 24 hours.",
+    "source": "https://netnews.bg/kristina-petkova-nuzhen-ni-e-izczyalo-nov-zakon-za-hazarta-a-ne-edno-barzane/",
+    "distractors": [
+      "Де да знам.",
+      "Ако не ме лъже паметта…",
+      "И те така."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 38133,
+      "hosts": 2704
+    }
+  },
+  {
+    "id": "phrase-i-te-taka",
+    "phraseFamily": "ph-i-te-taka",
+    "setting": "When the story is over",
+    "prompt": "Разказа как си изпуснал влака, върнал си се пеша и накрая си поръчал пица. Няма повече за разказване. Как приключваш историята?",
+    "hint": "You’ve told the whole story of how you missed your train, walked back and ended up ordering pizza. How do you casually wrap it up?",
+    "answer": "И те така.",
+    "detail": "“And there you have it.” This informal sign-off closes a story or sums up how things turned out. You may also hear the longer „И те така те.“",
+    "example": "„Чаках да спре дъждът, дъждът не спря, прибрах се вир-вода. И те така.“",
+    "origin": "A gaming blog uses the phrase to sum up why the reviewer stuck with an older mouse.",
+    "source": "https://strangera.com/2016/10/17/review-razer-naga-hex-v2/",
+    "distractors": [
+      "Хал хабер си нямам.",
+      "Ха сега де!",
+      "С ръка на сърцето."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 8316,
+      "hosts": 778
+    }
+  },
+  {
+    "id": "phrase-da-be-da",
+    "phraseFamily": "ph-da-be-da",
+    "setting": "When you don’t buy the excuse",
+    "prompt": "„Не съм ти изял тортата. Котката беше.“ Брат ти още има шоколад по брадичката. Как се преструваш, че му вярваш?",
+    "hint": "“I didn’t eat your cake. The cat did.” Your brother still has chocolate on his chin. How do you pretend to believe him?",
+    "answer": "Да бе, да.",
+    "detail": "“Yeah, right.” The repeated „да“ can sound like agreement on paper. In this delivery it signals that you don’t believe a word of the excuse.",
+    "example": "„Закъснях, защото асансьорът спря.“ — „Да бе, да. Живееш на първия етаж.“",
+    "origin": "A comment on Flagman uses the reply to dismiss an official explanation about pre-season cleanup.",
+    "source": "https://www.flagman.bg/article/79268",
+    "distractors": [
+      "И те така.",
+      "А дано, ама надали.",
+      "Под път и над път."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 6903,
+      "hosts": 954
+    }
+  },
+  {
+    "id": "phrase-raka-na-sartseto",
+    "phraseFamily": "ph-raka-na-sartseto",
+    "setting": "When you admit it honestly",
+    "prompt": "Пред приятелите си хвалиш домашния си хляб. Насаме признаваш на сестра си, че се е получил като тухла. С какъв израз подчертаваш, че говориш честно?",
+    "hint": "You praise your homemade bread in front of your friends. In private you tell your sister it came out like a brick. What phrase stresses that you’re being honest?",
+    "answer": "С ръка на сърцето.",
+    "detail": "“Hand on heart” or “in all honesty.” Say it before an admission or an assurance you want the other person to take as sincere.",
+    "example": "„С ръка на сърцето мога да кажа, че и аз щях да се ядосам.“",
+    "origin": "Political commentary uses the phrase to urge people to answer a question honestly.",
+    "source": "https://www.sevlievski.com/index.php?op=show_theme&th_id=54",
+    "distractors": [
+      "Без да му мигне окото.",
+      "Под път и над път.",
+      "Със зъби и нокти."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 6024,
+      "hosts": 1425
+    }
+  },
+  {
+    "id": "phrase-pod-pat",
+    "phraseFamily": "ph-pod-pat",
+    "setting": "When they’re everywhere",
+    "prompt": "В квартала ти на всеки ъгъл има по две баничарници. Довърши „Тук баничарници има…“",
+    "hint": "There are two banitsa shops on every corner of your neighborhood. Finish “Around here you’ll find banitsa shops…”",
+    "answer": "Под път и над път.",
+    "detail": "“All over the place.” Use this idiom for something common or easy to find, often with a hint that there might be too much of it.",
+    "example": "„Спокойно, зарядни за телефон продават под път и над път.“",
+    "origin": "A Club Z column uses the phrase for claims that turn up repeatedly in the press.",
+    "source": "https://clubz.bg/96665-koronavirus_v_balgariya_deset_saveta_kak_da_ne_hvanem_diktatura",
+    "distractors": [
+      "Без да му мигне окото.",
+      "С ръка на сърцето.",
+      "Със зъби и нокти."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 5494,
+      "hosts": 1033
+    }
+  },
+  {
+    "id": "phrase-de-da-znam",
+    "phraseFamily": "ph-de-da-znam",
+    "setting": "When you couldn’t tell them",
+    "prompt": "На улицата те питат защо светофарът не работи. Тъкмо си дошъл и нямаш представа. Как казваш, че и ти не знаеш?",
+    "hint": "Someone on the street asks why the traffic light is out. You’ve just arrived and have no idea. How do you say you don’t know either?",
+    "answer": "Де да знам.",
+    "detail": "“How should I know?” This conversational reply can be matter-of-fact or a little impatient, depending on how you say it.",
+    "example": "„Къде е оставил ключовете?“ — „Де да знам, и аз сега се прибирам.“",
+    "origin": "A Knigolandia book review uses the phrase as an aside to express uncertainty about the writer’s own judgment.",
+    "source": "https://knigolandia.info/mitove/",
+    "distractors": [
+      "Да бе, да.",
+      "А дано, ама надали.",
+      "И така си знаех."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 5441,
+      "hosts": 740
+    }
+  },
+  {
+    "id": "phrase-okoto",
+    "phraseFamily": "ph-okoto",
+    "setting": "When someone doesn’t even flinch",
+    "prompt": "Съседът те гледа право в очите и твърди, че никога не е свирил на барабани. Зад него се вижда цял комплект. Довърши „Излъга ме…“",
+    "hint": "Your neighbor looks you in the eye and claims he’s never played drums. You can see the whole kit behind him. Finish “He lied to me…”",
+    "answer": "Без да му мигне окото.",
+    "detail": "“Without batting an eye.” It describes doing something without any visible hesitation or embarrassment. The pronoun changes with the person.",
+    "example": "„Разказа същата измислица и пред шефката, без да ѝ мигне окото.“",
+    "origin": "A Duma column uses the expression for a politician acting brazenly and smiling as he does so.",
+    "source": "https://www.duma.bg/emblema-na-demagogiyata-n20842",
+    "distractors": [
+      "С ръка на сърцето.",
+      "Под път и над път.",
+      "Каквото и да значи това."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 4857,
+      "hosts": 922
+    }
+  },
+  {
+    "id": "phrase-gluposti",
+    "phraseFamily": "ph-gluposti",
+    "setting": "When a claim is utter nonsense",
+    "prompt": "В чата твърдят, че ако сложиш телефона във фризера, интернетът ще стане два пъти по-бърз. С кой израз отхвърляш твърдението като пълна глупост?",
+    "hint": "The chat claims that putting your phone in the freezer will double your internet speed. How do you call the claim utter nonsense?",
+    "answer": "Глупости на търкалета!",
+    "detail": "“Utter nonsense!” The playful wording makes the dismissal more emphatic. You can use it to write off a claim, a rumor or an excuse.",
+    "example": "„Щели да отменят зимата, пише в групата.“ — „Глупости на търкалета!“",
+    "origin": "A beekeeping forum post uses the phrase to brush off an explanation for a regulation.",
+    "source": "https://pchelari.com/forum/showthread.php?t=603&page=9",
+    "distractors": [
+      "С ръка на сърцето.",
+      "Де да знам.",
+      "И те така."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 4362,
+      "hosts": 509
+    }
+  },
+  {
+    "id": "phrase-kakvoto",
+    "phraseFamily": "ph-kakvoto",
+    "setting": "When the jargon explains nothing",
+    "prompt": "Домоуправителят обещава „оптимизация на вертикалната мобилност“. Не става ясно дали ще ремонтират асансьора. Каква вметка слагаш след цитата?",
+    "hint": "The building manager promises “vertical mobility optimization.” You still can’t tell whether they’ll fix the elevator. What aside could you add after quoting the phrase?",
+    "answer": "Каквото и да значи това.",
+    "detail": "“Whatever that’s supposed to mean.” Add it after a fuzzy label or a bit of jargon to signal that the meaning is still unclear to you.",
+    "example": "Пратката ми е в „динамичен транзит“, каквото и да значи това.",
+    "origin": "A Dnevnik commenter attaches the aside to the label „прогресисти“ in a discussion about schools.",
+    "source": "https://www.dnevnik.bg/analizi/2019/06/01/3914298_koga_obrazovanieto_shte_ostavi_retorikata_ot_19-i_vek/comments",
+    "distractors": [
+      "Ако не ме лъже паметта…",
+      "Под път и над път.",
+      "Без да му мигне окото."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 4108,
+      "hosts": 909
+    }
+  },
+  {
+    "id": "phrase-ako-ne-me-lazhe",
+    "phraseFamily": "ph-ako-ne-me-lazhe",
+    "setting": "When you’re going from memory",
+    "prompt": "Мислиш, че първият концерт в парка беше през 2019 г., но не си проверявал. С каква уговорка посочваш годината?",
+    "hint": "You think the first concert in the park was in 2019, and you haven’t checked. How do you qualify the date?",
+    "answer": "Ако не ме лъже паметта…",
+    "detail": "“If memory serves…” Use it before or after a detail you believe you remember correctly, such as a date, name or place.",
+    "example": "„Ако не ме лъже паметта, последният автобус е в единайсет.“",
+    "origin": "A Goodreads review uses the phrase to qualify a recollection of plot details in Dimitar Dimov’s novels.",
+    "source": "https://www.goodreads.com/review/show?id=330317522&tab=book",
+    "distractors": [
+      "С ръка на сърцето.",
+      "Каквото и да значи това.",
+      "И те така."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 4050,
+      "hosts": 738
+    }
+  },
+  {
+    "id": "phrase-kef-ti",
+    "phraseFamily": "ph-kef-ti",
+    "setting": "When there’s plenty of choice",
+    "prompt": "На спирката има две будки, едната с дюнери, другата с пица. Приятелят ти се чуди какво да хапне, а ти весело изреждаш и двете възможности.",
+    "hint": "Two food kiosks by the stop sell döner and pizza. Your friend is wondering what to eat, so you cheerfully point out both choices.",
+    "answer": "Кеф ти дюнер, кеф ти пица.",
+    "detail": "“Fancy a döner? Fancy a pizza? Take your pick.” Repeat „кеф ти“ before each option to show that there’s plenty to choose from.",
+    "example": "„На фестивала кеф ти джаз, кеф ти рок. И за двама ни има по нещо.“",
+    "origin": "A Dnes.bg commenter uses the same pattern to list outdoor options, including a caravan and a tent.",
+    "source": "https://www.dnes.bg/stranata/2022/03/24/kriza-i-v-turizma-spreli-sa-rezervaciite-za-letni-pochivki.524448",
+    "distractors": [
+      "Под път и над път.",
+      "Айде, нема нужда!",
+      "Глупости на търкалета!"
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 2732,
+      "hosts": 431
+    }
+  },
+  {
+    "id": "phrase-a-dano",
+    "phraseFamily": "ph-a-dano",
+    "setting": "When you hope so but doubt it",
+    "prompt": "„Може би ще пуснат топлата вода още днес!“ Много ти се иска, но ремонтът вече закъснява с две седмици. Как отговаряш с надежда и съмнение?",
+    "hint": "“Maybe they’ll turn the hot water back on today!” You really want that to happen, but repairs are already two weeks late. How do you express both hope and doubt?",
+    "answer": "А дано, ама надали.",
+    "detail": "“Here’s hoping, but I wouldn’t count on it.” The first half wishes for the outcome. The second half says you think it’s unlikely.",
+    "example": "„Казаха, че новият автобус ще идва навреме.“ — „А дано, ама надали.“",
+    "origin": "A Webcafe column uses the phrase to express doubt about whether a change of tactics will help a protest movement succeed.",
+    "source": "https://webcafe.bg/gradat/1295329126-zashtoto-sme-balgari.html",
+    "distractors": [
+      "Няма как да стане.",
+      "И те така.",
+      "Без да му мигне окото."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 2199,
+      "hosts": 383
+    }
+  },
+  {
+    "id": "phrase-hal-haber",
+    "phraseFamily": "ph-hal-haber",
+    "setting": "When someone hasn’t a clue",
+    "prompt": "Познат раздава съвети за градинарство, а не различава босилек от магданоз. Довърши „Той…“",
+    "hint": "Someone is handing out gardening advice and can’t tell basil from parsley. Finish “That guy…”",
+    "answer": "Хал хабер си няма от градинарство.",
+    "detail": "“He hasn’t a clue about gardening.” This emphatic colloquial expression takes „от“ before the subject. It can sound scornful when you say it about someone else.",
+    "example": "„Хал хабер си нямам от коли. Ще питам майстора.“",
+    "origin": "A WeRock commenter uses the plural „хал хабер си нямат от“ to criticize reporters’ knowledge of a band.",
+    "source": "https://www.werock.bg/novini/uraganat-metallica-otvya-blizo-50-000-dushi-v-sofiya?id=8275",
+    "distractors": [
+      "Се бори със зъби и нокти за градината.",
+      "Има цветя под път и над път.",
+      "Се занимава с градинарство от години."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 1856,
+      "hosts": 375
+    }
+  },
+  {
+    "id": "phrase-ha-sega-de",
+    "phraseFamily": "ph-ha-sega-de",
+    "setting": "When a snag leaves you stumped",
+    "prompt": "Забравил си паролата за пощата. Сайтът праща кода за възстановяване точно на тази поща, до която нямаш достъп. Как реагираш на засечката?",
+    "hint": "You forgot your email password. The site sends the recovery code to the very inbox you can’t open. What do you say when you hit that snag?",
+    "answer": "Ха сега де!",
+    "detail": "“Well, now what?” This informal reaction fits a snag or a puzzle. It can also be a playful challenge when you want someone else to explain the contradiction.",
+    "example": "„Резервният ключ е вътре, а вратата се заключи. Ха сега де!“",
+    "origin": "A Škoda forum post uses the phrase when a car breaks down on a Sunday and a repair will be hard to arrange.",
+    "source": "https://skodaclub.bg/forum/topic/32171-%D0%B2%D1%8A%D1%82%D1%80%D0%B5%D1%88%D0%BD%D0%BE-%D0%BA%D0%B0%D1%80%D0%B5-octavia-20tdivw-transporter/",
+    "distractors": [
+      "Да бе, да.",
+      "Ако не ме лъже паметта…",
+      "И те така."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 1601,
+      "hosts": 394
+    }
+  },
+  {
+    "id": "meme-matrosov",
+    "family_id": "meme-matrosov",
+    "setting": "Taking all the heat for the team",
+    "prompt": "В кварталната група всички се оплакват от новия график за боклука. Само Дани го защитава и отговаря на всеки коментар, сякаш лично от него зависи да спаси положението. Как ще го бъзикнеш?",
+    "hint": "Everyone in the neighborhood chat is complaining about the new trash pickup schedule. Dani is the only one defending it, replying to every complaint as if it were his job to save the day.",
+    "answer": "Хвърли се като Матросов на амбразурата!",
+    "detail": "A wry comparison for someone who throws themselves into defending a person or cause and takes the heat for it.",
+    "example": "– Само споменах, че новите правила са неудобни, и Дани веднага написа три абзаца в тяхна защита.\n– Пак се хвърли като Матросов на амбразурата.",
+    "origin": "The comparison alludes to the Soviet wartime story of Aleksandr Matrosov, who was said to have covered a firing slit with his body. A reader comment in Maritsa uses it to mock fierce loyalty to a political leader.",
+    "source": "https://www.marica.bg/balgariq/obshtestvo/ministar-angelkova-cqlata-partiq-e-zad-garba-na-premiera",
+    "distractors": [
+      "Дани си трае, докато мине бурята.",
+      "Дани май пръв се отказа да го защитава.",
+      "Дани е навит да пробват друг график."
+    ],
+    "evidence": {
+      "documents": 844,
+      "hosts": 188
+    }
+  },
+  {
+    "id": "meme-edno-si-bae",
+    "family_id": "meme-edno-si-bae",
+    "phraseFamily": "meme-edno-si-bae",
+    "setting": "The same reply to everything",
+    "prompt": "В общия чат питате кога ще оправят асансьора. Каквото и да напише някой, Пешо пак отговаря, че навремето стълбите на никого не са пречили. Как ще го кажеш с преработена поговорка?",
+    "hint": "You ask in the building chat when the elevator will be fixed. Whatever anyone says, Pesho keeps repeating that back in the day nobody minded taking the stairs.",
+    "answer": "Едно си Пешо знае, едно си бае.",
+    "detail": "Said with exasperation when someone keeps repeating the same line and tunes everyone else out. You can swap „баба“ for whoever is doing the repeating, or leave it out.",
+    "example": "– Питахме за ремонт, а Пешо пак ни обяснява колко е полезно да се качваме пеша.\n– Едно си Пешо знае, едно си бае.",
+    "origin": "The Bulgarian Academy of Sciences dictionary records the traditional saying „Едно си баба знае, едно си бае“. A WeRock reader drops „баба“ to call out a repetitive commenter.",
+    "source": "https://www.werock.bg/novini/uraganat-metallica-otvya-blizo-50-000-dushi-v-sofiya?id=8275",
+    "distractors": [
+      "Пешо май най-после си смени приказката.",
+      "Пешо този път се вслуша в съседите.",
+      "Пешо още си мълчи по въпроса."
+    ],
+    "evidence": {
+      "documents": 749,
+      "hosts": 184
+    }
+  },
+  {
+    "id": "phrase-ayde-da-ne",
+    "phraseFamily": "ph-ayde-da-ne",
+    "setting": "When you ask the group to skip an idea",
+    "prompt": "Някой предлага да отворите прозорците насред виелицата. Искаш да предложиш да ги оставите затворени. Как го казваш разговорно?",
+    "hint": "Someone suggests opening the windows in the middle of a blizzard. How do you casually suggest keeping them shut?",
+    "answer": "Айде да не отваряме прозорците.",
+    "detail": "“Let’s not open the windows.” Follow „айде да не“ with the action you want to avoid. „Хайде да не“ is another common form.",
+    "example": "„Айде да не поръчваме десерт, имаме торта вкъщи.“",
+    "origin": "A Dnevnik commenter uses „хайде да не“ to ask readers to avoid confusing criticism with rudeness.",
+    "source": "https://www.dnevnik.bg/bulgaria/2010/09/02/955346_lekariat_narekul_oligofreni_zdravnite_chinovnici_se/comments",
+    "distractors": [
+      "Кеф ти прозорец, кеф ти врата.",
+      "Де да знам кой е отворил прозореца.",
+      "Ако не ме лъже паметта…"
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 12737,
+      "hosts": 1215
+    }
+  },
+  {
+    "id": "phrase-i-kakvo-ot-tova",
+    "phraseFamily": "ph-i-kakvo-ot-tova",
+    "setting": "When a fact changes nothing",
+    "prompt": "„Той има най-скъпата ракета в клуба.“ Избирате партньор за тенис и според теб цената на ракетата не е довод. С какъв въпрос оспорваш връзката?",
+    "hint": "“He has the most expensive racket in the club.” You’re choosing a tennis partner and the price of his racket seems irrelevant. Which question challenges the connection?",
+    "answer": "И какво от това?",
+    "detail": "“So what?” Ask it to challenge the relevance or consequences of what you just heard. A follow-up sentence can explain why it makes no difference.",
+    "example": "„Игрището е на другия край на града.“ — „И какво от това? Имаме цял следобед.“",
+    "origin": "A Diana.bg advice article uses the question to downplay the consequences of making a mistake.",
+    "source": "https://diana.bg/neadekvatnata-ljubov-i-niskoto-samochuvstvie/",
+    "distractors": [
+      "Каквото и да значи това.",
+      "А дано, ама надали.",
+      "Да бе, да."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 11814,
+      "hosts": 1613
+    }
+  },
+  {
+    "id": "phrase-na-koy-mu-puka",
+    "phraseFamily": "ph-na-koy-mu-puka",
+    "setting": "When nobody minds a detail",
+    "prompt": "Приятел се тревожи, че хартиените чаши за пикника са в различни цветове. С какъв разговорен въпрос му казваш, че на никого не му е важно?",
+    "hint": "A friend worries that the paper cups for the picnic are different colors. Which informal question tells them nobody minds?",
+    "answer": "На кой му пука?",
+    "detail": "“Who cares?” It shows that you think nobody needs to worry about the issue. It can reassure a friend about a small detail or sound dismissive in an argument. „На кого му пука?“ is the standard form.",
+    "example": "„Ама не сме с еднакви фланелки.“ — „На кой му пука? Играем за удоволствие.“",
+    "origin": "A Bulgarian parenting book excerpt uses the phrase to shrug off uneven teams in a casual volleyball game.",
+    "source": "https://www.scribd.com/document/727732882/Как-Да-Отгледаме-Дете-Уверено-в-Себе-Си",
+    "distractors": [
+      "Без да му мигне окото.",
+      "А дано, ама надали.",
+      "Няма как да стане."
+    ],
+    "phraseOnly": true,
+    "evidence": {
+      "documents": 4450,
+      "hosts": 736
+    }
   }
 ]
   </script>
@@ -2233,7 +2680,11 @@
 
     const questions = JSON.parse(document.getElementById('question-bank').textContent);
 
-    const modeLabels = { quick: 'Quick play', full: 'Group chat edition', retry: 'Retry round' };
+    const memeQuestions = questions.filter(question => !question.phraseOnly);
+    const phraseQuestions = questions.filter(question => question.phraseFamily);
+    const funnyCardIds = new Set(JSON.parse(document.getElementById('funny-round-cards').textContent));
+    const funnyQuestions = questions.filter(question => funnyCardIds.has(question.id));
+    const modeLabels = { funny: 'Funny round', phrases: 'Common phrases', quick: 'Quick play', full: 'Group chat edition', retry: 'Retry round' };
     const quickSize = 6;
     const byId = (id) => document.getElementById(id);
     const screens = ['home', 'play', 'results', 'guide'];
@@ -2271,10 +2722,13 @@
       return copy;
     }
 
-    function startRun(mode, selection = questions) {
+    const roundPools = { quick: memeQuestions, full: memeQuestions, phrases: phraseQuestions, funny: funnyQuestions };
+    function startRun(mode, selection = roundPools[mode]) {
+      if (!selection?.length || (mode === 'funny' && selection.length < 2)) return;
       const deck = shuffle(selection);
       run = {
         mode,
+        phraseRound: mode === 'phrases' || (mode === 'retry' && run.phraseRound),
         deck: mode === 'quick' ? deck.slice(0, quickSize) : deck,
         index: 0,
         score: 0,
@@ -2289,7 +2743,7 @@
     }
 
     function updateHud() {
-      byId('progress-label').textContent = `Question ${run.index + 1} of ${run.deck.length}`;
+      byId('progress-label').textContent = `${run.phraseRound ? 'Common phrases · ' : ''}Question ${run.index + 1} of ${run.deck.length}`;
       byId('score').textContent = run.score;
       byId('streak').textContent = run.streak;
       const progress = byId('progress');
@@ -2359,7 +2813,7 @@
       byId('feedback-answer').hidden = correct;
       byId('feedback-detail').textContent = question.detail;
       byId('feedback-example').textContent = question.example;
-      byId('feedback-origin').textContent = question.origin;
+      byId('feedback-origin').textContent = sourceNote(question);
       byId('feedback-source').href = question.source;
       byId('feedback').hidden = false;
       byId('announcement').textContent = `${verdict} ${question.answer} ${question.detail}`;
@@ -2381,6 +2835,12 @@
       run.index++;
       renderQuestion();
       showScreen('play');
+    }
+
+    function sourceNote(question) {
+      if (!question.evidence) return question.origin;
+      const {documents, hosts} = question.evidence;
+      return `${question.origin} In the Bulgarian web archive, this wording and its measured variants matched ${documents.toLocaleString('en-US')} pages across ${hosts.toLocaleString('en-US')} hosts.`;
     }
 
     function sourceLink(question) {
@@ -2419,7 +2879,7 @@
       example.lang = 'bg';
       example.textContent = question.example;
       const source = document.createElement('p');
-      source.append(question.origin, ' ', sourceLink(question));
+      source.append(sourceNote(question), ' ', sourceLink(question));
       item.append(title, prompt, picks, explanation, example, source);
       return item;
     }
@@ -2440,6 +2900,10 @@
         message = 'Meme apprentice. The missed questions are ready for a rematch.';
       }
 
+      if (run.phraseRound) {
+        title = accuracy === 1 ? 'Без грешка!' : 'Край на рунда';
+        message = accuracy === 1 ? 'You picked the right expression for every situation.' : 'Review the expressions below to see how each one fits.';
+      }
       byId('result-mode').textContent = modeLabels[run.mode];
       byId('result-title').textContent = title;
       byId('result-message').textContent = message;
@@ -2461,13 +2925,18 @@
 
     function openGuide() {
       if (activeScreen === 'guide') return;
+      byId('guide-filter').value = activeScreen !== 'home' && run?.phraseRound ? 'phrases' : 'all';
+      renderGuide();
       returnFromGuide = activeScreen;
       byId('guide-return').textContent = activeScreen === 'play' ? 'Resume quiz' : activeScreen === 'results' ? 'Back to results' : 'Back to menu';
       showScreen('guide');
     }
 
     function renderGuide() {
-      byId('guide-grid').replaceChildren(...questions.map((question) => {
+      const entries = byId('guide-filter').value === 'phrases'
+        ? [...phraseQuestions].sort((a, b) => b.evidence.documents - a.evidence.documents)
+        : questions;
+      byId('guide-grid').replaceChildren(...entries.map((question) => {
         const card = document.createElement('article');
         card.className = 'guide-card';
         const caption = document.createElement('p');
@@ -2484,7 +2953,7 @@
         example.textContent = question.example;
         const origin = document.createElement('p');
         origin.className = 'source-note';
-        origin.textContent = question.origin;
+        origin.textContent = sourceNote(question);
         const tools = document.createElement('div');
         tools.className = 'guide-tools';
         const copy = document.createElement('button');
@@ -2548,6 +3017,7 @@
     }
     byId('home-link').addEventListener('click', (event) => { event.preventDefault(); showScreen('home'); });
     byId('results-home').addEventListener('click', () => showScreen('home'));
+    byId('guide-filter').addEventListener('change', renderGuide);
     byId('guide-button').addEventListener('click', openGuide);
     byId('footer-guide').addEventListener('click', (event) => { event.preventDefault(); openGuide(); });
     byId('guide-return').addEventListener('click', () => showScreen(returnFromGuide));
@@ -2578,10 +3048,14 @@
       }
     });
 
+    if (funnyQuestions.length >= 2) {
+      byId('play-funny').textContent = `Funny round · ${funnyQuestions.length}`;
+      byId('play-funny').hidden = false;
+    }
     byId('play-quick').textContent = `Quick play · ${quickSize}`;
-    byId('play-full').textContent = `Play all ${questions.length}`;
+    byId('play-full').textContent = `All memes · ${memeQuestions.length}`;
+    byId('play-phrases').textContent = `Common phrases · ${phraseQuestions.length}`;
     updateSoundButton();
-    renderGuide();
     if (location.hash === '#guide') openGuide();
   </script>
 </body>
